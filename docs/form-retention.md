@@ -42,8 +42,6 @@ logged and the other types still run.
   aggregate data) would need a different purge step.
 - **Export before delete.** Nothing is archived. Decide whether a backup/export is required
   before records are removed (the production DB backups may also retain deleted data).
-- **Per-person erasure procedure.** Not implemented here (issue #73 requirement). Needs a
-  documented lookup by email across the three collections.
 - **Privacy page.** The FE privacy page must state the chosen period and stay in sync.
 
 ## Dry run on a production copy (2026-11-18)
@@ -80,14 +78,39 @@ the three form types (not committed):
   contact 4 -> 2, transfer 16 -> 8; document counts unchanged (2 and 8).
 - Every real submission had an identical draft + published pair (GraphQL create publishes), so
   no data was lost. Draft and published columns matched in 100% of pairs (incl. `email_sent`).
-- A synthetic **draft-only** document (no published version) was **deleted**. So before shipping
-  the change, run this read-only check on production and publish (or export) any hit first:
+  That figure describes the 2026-11-01 dump, not production today.
+- A synthetic **draft-only** document (no published version) was **deleted**. A draft that was
+  edited after publishing loses those edits the same way, because only the published row stays.
+  So before shipping the change, run this read-only check on production. It returns one row per
+  affected document (`document_id` only, no PII):
 
 ```sql
-SELECT 'contact', count(*) FROM (SELECT document_id FROM form_contacts GROUP BY document_id HAVING count(published_at) = 0) x
-UNION ALL SELECT 'tour', count(*) FROM (SELECT document_id FROM form_reservation_tours GROUP BY document_id HAVING count(published_at) = 0) x
-UNION ALL SELECT 'transfer', count(*) FROM (SELECT document_id FROM form_reservation_transfers GROUP BY document_id HAVING count(published_at) = 0) x;
+WITH versions AS (
+  SELECT 'contact' AS form, document_id, published_at,
+         to_jsonb(t) - '{id,published_at,created_at,updated_at,created_by_id,updated_by_id}'::text[] AS content
+  FROM form_contacts t
+  UNION ALL
+  SELECT 'tour', t.document_id, t.published_at,
+         (to_jsonb(t) - '{id,published_at,created_at,updated_at,created_by_id,updated_by_id}'::text[])
+           || jsonb_build_object('article', a.document_id)
+  FROM form_reservation_tours t
+  LEFT JOIN form_reservation_tours_article_lnk l ON l.form_reservation_tour_id = t.id
+  LEFT JOIN articles a ON a.id = l.article_id
+  UNION ALL
+  SELECT 'transfer', document_id, published_at,
+         to_jsonb(t) - '{id,published_at,created_at,updated_at,created_by_id,updated_by_id}'::text[]
+  FROM form_reservation_transfers t
+)
+SELECT form, document_id,
+       CASE WHEN count(published_at) = 0 THEN 'draft only' ELSE 'draft differs' END AS problem
+FROM versions
+GROUP BY form, document_id
+HAVING count(published_at) = 0 OR count(DISTINCT content) > 1
+ORDER BY form, document_id;
 ```
+
+  Resolve every hit first. Draft only: publish (or export) it. Draft differs: compare both versions
+  in the admin, because publishing overwrites the published values with the draft ones.
 
 - The purge still works after the change: the dry run returned the same counts (`status:
   'draft'` is ignored for types without draftAndPublish).
