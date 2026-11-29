@@ -21,6 +21,10 @@ export interface FormLifecycleConfig {
   buildVars: (result: Record<string, any>) => TemplateVars | Promise<TemplateVars>;
 }
 
+// The business operates in Chile while the server clock is UTC: format the footer year in Chile
+// time so emails sent on the evening of December 31 do not show the next year.
+const copyrightYear = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Santiago', year: 'numeric' });
+
 // Templates are static files: read each one once instead of blocking on every submission.
 const templateCache = new Map<string, Promise<string>>();
 
@@ -53,7 +57,7 @@ export const createFormLifecycle = (config: FormLifecycleConfig) => ({
     try {
       const vars = {
         ...(await config.buildVars(result)),
-        copyYear: new Date().getFullYear().toString(),
+        copyYear: copyrightYear.format(new Date()),
       };
       const [submitterHtml, adminHtml] = await Promise.all([
         loadTemplate(config.submitter.template),
