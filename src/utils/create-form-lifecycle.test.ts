@@ -51,6 +51,24 @@ describe('createFormLifecycle afterCreate', () => {
     expect(adminCall.html).toContain('secret note');
   });
 
+  it('fills the footer year with the current year in Chile, not the server clock year', async () => {
+    // 01:00 UTC on January 1 is still December 31 in Santiago.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2032-01-01T01:00:00Z'));
+    vi.mocked(sendEmail).mockResolvedValue(undefined);
+    try {
+      await lifecycle.afterCreate(event);
+    } finally {
+      vi.useRealTimers();
+    }
+
+    const html = vi.mocked(sendEmail).mock.calls.map(([options]) => options.html);
+    expect(html).toHaveLength(2);
+    for (const body of html) {
+      expect(body).toContain('&copy; 2031 Suyai Tours.');
+    }
+  });
+
   it('logs the failure and leaves emailSent false when a send fails', async () => {
     vi.mocked(sendEmail).mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('Resend 403'));
     await lifecycle.afterCreate(event);
