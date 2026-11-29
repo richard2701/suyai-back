@@ -3,7 +3,10 @@
 ## What is in code
 
 - `src/admin/app.tsx`: Suyai logo (login and menu), brand colors, Spanish texts for the login and
-  menu header, Strapi tutorials and release notifications off.
+  menu header, browser tab title ("Suyai" instead of "Strapi"), Strapi tutorials and release
+  notifications off.
+- Strapi ships an incomplete Spanish translation, so some admin texts (mostly in the Media
+  Library) still show in English.
 - Spanish is the default admin language. The admin stores the language per browser
   (`localStorage['strapi-admin-language']`); `app.tsx` sets `es` only when nothing is stored, so a
   user who switches to English keeps it. A user's profile language (Profile > Interface language)
@@ -23,8 +26,8 @@ built-in **Editor** role. Set it up once per environment (production and any res
 
 1. Log in as Super Admin: `https://api.transfersuyai.cl/admin` (Cloudflare Access code, then
    Strapi login).
-2. Configuración > Panel de administración > Roles > **Editor**.
-3. Pestaña **Colecciones / Tipos únicos** (Content Manager): allow Create, Read, Update, Delete
+2. Configuraciones > Panel de administración > Roles > **Editor**.
+3. Pestañas **Tipos de Colección** and **Tipos Únicos**: allow Create, Read, Update, Delete
    and Publish for the content editors work on: Página de tours, Tour (artículo), Destino,
    Testimonio, Inicio, Página de transfer, Pie de página, Barra de navegación, Banner destacado,
    Tabla de información, Términos y condiciones, Política de privacidad, Categoría, Autor.
@@ -34,12 +37,12 @@ built-in **Editor** role. Set it up once per environment (production and any res
    (unless the owner wants editors to change SEO defaults).
 6. Pestaña **Plugins**: leave Content-Type Builder, Users & Permissions, Email, Documentation
    and any feature-flags plugin unchecked. Media Library (Upload): allow, editors need images.
-7. Pestaña **Configuración**: leave everything unchecked.
-8. Save. Invite non-owner users from Configuración > Usuarios > Invitar usuario with the
+7. Pestaña **Settings** (shown in English): leave everything unchecked.
+8. Save. Invite non-owner users from Configuraciones > Usuarios > Crear nuevo usuario with the
    **Editor** role. Keep Super Admin for the owner only.
 
 ## Check
 
 - Log in as an Editor user: the left menu shows Content Manager and Media Library only; there is
-  no Content-Type Builder and no Configuración entry.
+  no Content-Type Builder and no Configuraciones entry.
 - Open `/admin/plugins/content-type-builder` directly as that user: access is denied.

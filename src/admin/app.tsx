@@ -1,4 +1,3 @@
-import type { StrapiApp } from '@strapi/strapi/admin';
 import logo from './extensions/logo.png';
 
 // Same key Strapi's admin reads in StrapiApp.render() to pick the UI language.
@@ -17,6 +16,25 @@ const ensureDefaultAdminLocale = (): void => {
   } catch {
     // Storage blocked (private mode, policy): Strapi falls back to English.
   }
+};
+
+/**
+ * Strapi has no page title option: pages set "<name> | Strapi" and the HTML shell says
+ * "Strapi Admin". Rewrite the product name whenever the document head changes.
+ */
+const brandDocumentTitle = (): void => {
+  const apply = (): void => {
+    const branded = document.title.replace(/Strapi(?= Admin$|$)/, 'Suyai');
+    // Write only on change, otherwise the observer would retrigger itself forever.
+    if (branded !== document.title) document.title = branded;
+  };
+
+  new MutationObserver(apply).observe(document.head, {
+    childList: true,
+    characterData: true,
+    subtree: true,
+  });
+  apply();
 };
 
 // Suyai teal (front `primary` #2095AE). 600/700 are darker so white button text stays >= 4.5:1.
@@ -40,8 +58,9 @@ export default {
       dark: {
         colors: {
           primary500: '#2095ae',
-          primary600: '#1a7f95',
-          primary700: '#14697b',
+          // Dark theme uses 600/700 for links and highlighted text: light teal (>= 4.5:1).
+          primary600: '#4fb8d0',
+          primary700: '#4fb8d0',
           buttonPrimary500: '#1a7f95',
           buttonPrimary600: '#14697b',
         },
@@ -66,6 +85,6 @@ export default {
   },
   register(): void {
     ensureDefaultAdminLocale();
+    brandDocumentTitle();
   },
-  bootstrap(_app: StrapiApp): void {},
 };
