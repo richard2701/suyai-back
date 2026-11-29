@@ -34,7 +34,7 @@ Every read permission above is granted. No read grant was missing.
 
 Public must be read-only on content. `role-permissions.ts` revokes Public `create`, `update` and
 `delete` on every `api::*` type and `plugin::email.email.send` on every boot, and the smoke script
-fails if an anonymous write probe is not answered with 403/404/405.
+fails if an anonymous write probe is not answered with 403.
 
 ## Smoke result (GraphQL reads)
 
