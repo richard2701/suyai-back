@@ -20,7 +20,9 @@ From https://render.com/docs/postgresql-backups (checked 2026-11-18):
 Both live **inside Render**. If the Render account is lost, deleted or locked, so are they.
 That is why we also keep an off-Render copy (section 2).
 
-## 2. Backup policy (proposal, owner to confirm)
+## 2. Backup policy (confirmed by the owner on 2026-11-30)
+
+This is a manual task: nothing runs it automatically yet.
 
 - **Weekly** logical dump of production to a location outside Render (owner's encrypted
   cloud drive, or a private bucket). Keep the last **8** weekly dumps (about 2 months).
@@ -165,3 +167,4 @@ preview of what the next `develop -> main` release does to production.
 |------|------|-----|--------------|--------|
 | 2026-11-03 | `prod-2026-11-01.dump` | owner | n/a | Manual `pg_restore`, Strapi booted (steps not recorded). |
 | 2026-11-18 | `prod-2026-11-01.dump` (463 KB, PG 16.13, includes form data) | Claude agent, local PG 17.2 | `pg_restore` about 1 s; Strapi `load()` about 9 s | 101 public tables restored; 18 articles, 22 files, 1 admin user; forms: contact 2 documents (4 rows), tour 0, transfer 8 documents (16 rows). Strapi booted clean (develop @ cf3d8ca). |
+| 2026-11-30 | `prod-2026-11-29.dump` (514 KB, includes form data) | Claude agent, throwaway local PG 17 cluster | `pg_restore` about 1 s; Strapi `start` about 8 s | Re-run from scratch. 109 tables restored, 106 after booting `main` @ 5ecd60b (Strapi 5.64.0); 9 articles, 27 files, 1 admin user, 5 destinations; forms: contact 4 documents (8 rows), tour 0, transfer 10 documents (20 rows), unchanged by the boot. Admin and GraphQL answered. Scratch cluster removed. |

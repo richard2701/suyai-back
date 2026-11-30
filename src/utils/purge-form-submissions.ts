@@ -5,15 +5,20 @@ export const FORM_SUBMISSION_UIDS = [
   'api::form-reservation-transfer.form-reservation-transfer',
 ] as const;
 
-// NOTE: placeholder default. The owner must decide the real retention period (see docs/form-retention.md).
+// Periods decided by the owner (2026-11-30): contact 12 months, reservations 24 months.
 export const DEFAULT_RETENTION_DAYS = 365;
+export const DEFAULT_RESERVATION_RETENTION_DAYS = 730;
+const CONTACT_UID = 'api::form-contact.form-contact';
 export const DEFAULT_BATCH_SIZE = 50;
 export const DEFAULT_MAX_PER_RUN = 500;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export interface PurgeConfig {
+  /** Contact submissions. */
   retentionDays: number;
+  /** Tour and transfer reservation requests. */
+  reservationRetentionDays: number;
   /** When true nothing is deleted; only counts are logged. */
   dryRun: boolean;
   batchSize: number;
@@ -63,6 +68,10 @@ const parsePositiveInt = (raw: string | undefined, fallback: number): number => 
  */
 export const purgeConfigFromEnv = (env: Record<string, string | undefined>): PurgeConfig => ({
   retentionDays: parsePositiveInt(env.FORM_RETENTION_DAYS, DEFAULT_RETENTION_DAYS),
+  reservationRetentionDays: parsePositiveInt(
+    env.FORM_RETENTION_DAYS_RESERVATIONS,
+    DEFAULT_RESERVATION_RETENTION_DAYS,
+  ),
   dryRun: (env.FORM_RETENTION_DRY_RUN ?? 'true').trim().toLowerCase() !== 'false',
   batchSize: DEFAULT_BATCH_SIZE,
   maxPerRun: DEFAULT_MAX_PER_RUN,
@@ -85,10 +94,12 @@ export const purgeFormSubmissions = async (
   uids: readonly string[] = FORM_SUBMISSION_UIDS,
 ): Promise<PurgeResult> => {
   const cutoff = computeCutoff(now, config.retentionDays);
-  const filters = { createdAt: { $lt: cutoff.toISOString() } };
+  const reservationCutoff = computeCutoff(now, config.reservationRetentionDays);
   const results: PurgeTypeResult[] = [];
 
   for (const uid of uids) {
+    const typeCutoff = uid === CONTACT_UID ? cutoff : reservationCutoff;
+    const filters = { createdAt: { $lt: typeCutoff.toISOString() } };
     const result: PurgeTypeResult = { uid, eligible: 0, deleted: 0 };
     try {
       const docs = strapi.documents(uid);
@@ -116,7 +127,7 @@ export const purgeFormSubmissions = async (
       const message = config.dryRun
         ? `[form-retention] DRY RUN ${uid}: ${result.eligible} document(s) would be deleted`
         : `[form-retention] ${uid}: ${result.deleted} of ${result.eligible} document(s) deleted`;
-      strapi.log.info(`${message} (created before ${cutoff.toISOString()})`);
+      strapi.log.info(`${message} (created before ${typeCutoff.toISOString()})`);
     } catch (error) {
       // Message only: never log the records themselves.
       result.error = error instanceof Error ? error.message : 'unknown error';

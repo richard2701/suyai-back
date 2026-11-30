@@ -10,7 +10,8 @@ Code: `src/utils/purge-form-submissions.ts` (logic), `config/cron-tasks.ts` (sch
 
 | Variable | Default | Meaning |
 |----------|---------|---------|
-| `FORM_RETENTION_DAYS` | `365` | **Placeholder. The owner must decide.** Invalid values fall back to 365. |
+| `FORM_RETENTION_DAYS` | `365` | Contact submissions (12 months). Invalid values fall back to the default. |
+| `FORM_RETENTION_DAYS_RESERVATIONS` | `730` | Tour and transfer reservation requests (24 months). Invalid values fall back to the default. |
 | `FORM_RETENTION_DRY_RUN` | `true` | Deletes nothing while `true`. Only the word `false` (any letter case, surrounding spaces ignored) enables deletion; any other value (typo, empty) keeps dry run on. |
 
 Fixed in code: batches of 50, hard cap of 500 documents per content type per run (a backlog is
@@ -36,13 +37,13 @@ logged and the other types still run.
 
 ## Owner decisions still needed
 
-- **Retention period.** The ticket suggests e.g. 24 months for bookings and 12 for contact.
-  Today a single value applies to all three types; per-type periods need a small code change.
+- **Retention period: decided 2026-11-30.** Contact 12 months, reservations 24 months.
 - **Delete vs anonymize.** Current behavior is hard delete. Anonymizing (blank PII fields, keep
   aggregate data) would need a different purge step.
 - **Export before delete.** Nothing is archived. Decide whether a backup/export is required
   before records are removed (the production DB backups may also retain deleted data).
-- **Privacy page.** The FE privacy page must state the chosen period and stay in sync.
+- **Privacy page.** It must say 12 months for contact and 24 months for reservations **before**
+  deletion is enabled.
 
 ## Dry run on a production copy (2026-11-18)
 
