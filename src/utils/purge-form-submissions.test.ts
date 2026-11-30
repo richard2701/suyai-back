@@ -58,7 +58,7 @@ const old = (id: string, days = 400): Doc => ({
 });
 const recent = (id: string): Doc => old(id, 10);
 
-const live: PurgeConfig = { retentionDays: 365, dryRun: false, batchSize: 2, maxPerRun: 100 };
+const live: PurgeConfig = { retentionDays: 365, reservationRetentionDays: 365, dryRun: false, batchSize: 2, maxPerRun: 100 };
 const [A, B, C] = FORM_SUBMISSION_UIDS;
 
 describe('computeCutoff', () => {
@@ -165,5 +165,23 @@ describe('purgeFormSubmissions', () => {
     await purgeFormSubmissions(strapi, live, NOW);
     const all = [...log.info.mock.calls, ...log.error.mock.calls].flat().join('\n');
     expect(all).not.toContain('SECRET-ID');
+  });
+});
+
+describe('retention per form type', () => {
+  it('keeps contact 12 months and reservations 24 months by default', () => {
+    expect(purgeConfigFromEnv({})).toMatchObject({ retentionDays: 365, reservationRetentionDays: 730 });
+    expect(purgeConfigFromEnv({ FORM_RETENTION_DAYS_RESERVATIONS: '900' }).reservationRetentionDays).toBe(900);
+    expect(purgeConfigFromEnv({ FORM_RETENTION_DAYS_RESERVATIONS: 'abc' }).reservationRetentionDays).toBe(730);
+  });
+
+  it('deletes a 400 day old contact but keeps reservations of the same age', async () => {
+    const { strapi, calls } = makeStrapi({
+      [A]: [old('contact', 400)],
+      [B]: [old('tour-400', 400), old('tour-800', 800)],
+      [C]: [old('transfer-400', 400), old('transfer-800', 800)],
+    });
+    await purgeFormSubmissions(strapi, { ...live, reservationRetentionDays: 730 }, NOW);
+    expect(calls.deleted).toEqual([`${A}:contact`, `${B}:tour-800`, `${C}:transfer-800`]);
   });
 });

@@ -13,6 +13,16 @@ export default {
       if (raw !== undefined && raw.trim() !== '' && Number(raw) !== config.retentionDays) {
         strapi.log.warn(`[form-retention] Invalid FORM_RETENTION_DAYS, using ${config.retentionDays} days`);
       }
+      const rawReservations = process.env.FORM_RETENTION_DAYS_RESERVATIONS;
+      if (
+        rawReservations !== undefined &&
+        rawReservations.trim() !== '' &&
+        Number(rawReservations) !== config.reservationRetentionDays
+      ) {
+        strapi.log.warn(
+          `[form-retention] Invalid FORM_RETENTION_DAYS_RESERVATIONS, using ${config.reservationRetentionDays} days`,
+        );
+      }
       await purgeFormSubmissions(strapi, config);
     },
     options: { rule: '0 3 * * *' },
