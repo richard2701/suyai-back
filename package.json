@@ -14,15 +14,15 @@
   },
   "dependencies": {
     "@ckeditor/strapi-plugin-ckeditor": "1.1.2",
-    "@strapi/plugin-cloud": "5.63.0",
-    "@strapi/plugin-graphql": "5.63.0",
+    "@strapi/plugin-cloud": "5.64.0",
+    "@strapi/plugin-graphql": "5.64.0",
     "@strapi/plugin-seo": "2.0.9",
-    "@strapi/plugin-users-permissions": "5.63.0",
-    "@strapi/provider-email-nodemailer": "5.63.0",
-    "@strapi/provider-email-sendgrid": "5.63.0",
-    "@strapi/provider-upload-cloudinary": "5.63.0",
-    "@strapi/strapi": "5.63.0",
-    "@tabler/icons-react": "^3.51.0",
+    "@strapi/plugin-users-permissions": "5.64.0",
+    "@strapi/provider-email-nodemailer": "5.64.0",
+    "@strapi/provider-email-sendgrid": "5.64.0",
+    "@strapi/provider-upload-cloudinary": "5.64.0",
+    "@strapi/strapi": "5.64.0",
+    "@tabler/icons-react": "^3.53.0",
     "fs-extra": "^11.4.1",
     "graphql": "16.15.0",
     "mime-types": "^3.0.2",
@@ -30,15 +30,15 @@
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-router-dom": "^6.0.0",
-    "resend": "^6.38.0",
-    "styled-components": "^6.6.0"
+    "resend": "^6.40.1",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@types/node": "^26",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "typescript": "^5",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "resolutions": {
     "**/styled-components/postcss": "^8.5.18",
