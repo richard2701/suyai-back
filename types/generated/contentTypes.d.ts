@@ -114,6 +114,43 @@ export interface AdminApiTokenPermission extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface AdminAuditLog extends Struct.CollectionTypeSchema {
+  collectionName: 'strapi_audit_logs';
+  info: {
+    displayName: 'Audit Log';
+    pluralName: 'audit-logs';
+    singularName: 'audit-log';
+  };
+  options: {
+    draftAndPublish: false;
+    timestamps: false;
+  };
+  pluginOptions: {
+    'content-manager': {
+      visible: false;
+    };
+    'content-type-builder': {
+      visible: false;
+    };
+  };
+  attributes: {
+    action: Schema.Attribute.String & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    date: Schema.Attribute.DateTime & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'admin::audit-log'> &
+      Schema.Attribute.Private;
+    payload: Schema.Attribute.JSON;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    user: Schema.Attribute.Relation<'oneToOne', 'admin::user'>;
+  };
+}
+
 export interface AdminPermission extends Struct.CollectionTypeSchema {
   collectionName: 'admin_permissions';
   info: {
@@ -447,7 +484,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
   collectionName: 'articles';
   info: {
     description: 'Create your blog content';
-    displayName: 'Tour (artículo)';
+    displayName: 'Tour (art\u00EDculo)';
     pluralName: 'articles';
     singularName: 'article';
   };
@@ -532,7 +569,7 @@ export interface ApiCategoryCategory extends Struct.CollectionTypeSchema {
   collectionName: 'categories';
   info: {
     description: 'Organize your content into categories';
-    displayName: 'Categoría';
+    displayName: 'Categor\u00EDa';
     pluralName: 'categories';
     singularName: 'category';
   };
@@ -644,7 +681,7 @@ export interface ApiFooterFooter extends Struct.SingleTypeSchema {
   collectionName: 'footers';
   info: {
     description: '';
-    displayName: 'Pie de página';
+    displayName: 'Pie de p\u00E1gina';
     pluralName: 'footers';
     singularName: 'footer';
   };
@@ -845,7 +882,7 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
   collectionName: 'globals';
   info: {
     description: 'Define global settings';
-    displayName: 'Configuración global';
+    displayName: 'Configuraci\u00F3n global';
     pluralName: 'globals';
     singularName: 'global';
   };
@@ -879,7 +916,7 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
 export interface ApiHomeHome extends Struct.SingleTypeSchema {
   collectionName: 'homes';
   info: {
-    description: 'Home single type. DEPRECATED fields (suyai-back#25, kept until FE migration then removed): `cards` -> replaced by the `destinations` relation; `contactForm` -> replaced by the `footer` single type contact fields consumed by the FE contact section (villa-tour#59); `footer` component -> redundant with the `footer` single type.';
+    description: 'Home single type.';
     displayName: 'Inicio';
     pluralName: 'homes';
     singularName: 'home';
@@ -890,7 +927,6 @@ export interface ApiHomeHome extends Struct.SingleTypeSchema {
   attributes: {
     aboutUs: Schema.Attribute.Component<'commons.about-section', false>;
     cards: Schema.Attribute.Component<'commons.grid-cards', false>;
-    contactForm: Schema.Attribute.Component<'commons.form-section', false>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -898,7 +934,6 @@ export interface ApiHomeHome extends Struct.SingleTypeSchema {
       'oneToMany',
       'api::destination.destination'
     >;
-    footer: Schema.Attribute.Component<'utils.footer', false>;
     form_reservation: Schema.Attribute.Component<'commons.form-section', false>;
     hero: Schema.Attribute.Component<'utils.hero', false>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -962,7 +997,7 @@ export interface ApiNavbarNavbar extends Struct.SingleTypeSchema {
   collectionName: 'navbars';
   info: {
     description: '';
-    displayName: 'Barra de navegación';
+    displayName: 'Barra de navegaci\u00F3n';
     pluralName: 'navbars';
     singularName: 'navbar';
   };
@@ -994,7 +1029,7 @@ export interface ApiPrivacyPrivacy extends Struct.SingleTypeSchema {
   collectionName: 'privacies';
   info: {
     description: '';
-    displayName: 'Política de privacidad';
+    displayName: 'Pol\u00EDtica de privacidad';
     pluralName: 'privacies';
     singularName: 'privacy';
   };
@@ -1028,7 +1063,7 @@ export interface ApiTableInformationTableInformation
   collectionName: 'table_informations';
   info: {
     description: '';
-    displayName: 'Tabla de información';
+    displayName: 'Tabla de informaci\u00F3n';
     pluralName: 'table-informations';
     singularName: 'table-information';
   };
@@ -1059,7 +1094,7 @@ export interface ApiTermTerm extends Struct.SingleTypeSchema {
   collectionName: 'terms';
   info: {
     description: '';
-    displayName: 'Términos y condiciones';
+    displayName: 'T\u00E9rminos y condiciones';
     pluralName: 'terms';
     singularName: 'term';
   };
@@ -1125,7 +1160,7 @@ export interface ApiTourTour extends Struct.SingleTypeSchema {
   collectionName: 'tours';
   info: {
     description: '';
-    displayName: 'Página de tours';
+    displayName: 'P\u00E1gina de tours';
     pluralName: 'tours';
     singularName: 'tour';
   };
@@ -1153,7 +1188,7 @@ export interface ApiTransferTransfer extends Struct.SingleTypeSchema {
   collectionName: 'transfers';
   info: {
     description: '';
-    displayName: 'Página de transfer';
+    displayName: 'P\u00E1gina de transfer';
     pluralName: 'transfers';
     singularName: 'transfer';
   };
@@ -1212,6 +1247,9 @@ export interface PluginContentReleasesRelease
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    failureReason: Schema.Attribute.Enumeration<
+      ['missed_schedule', 'failed_before_upgrade']
+    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -1220,13 +1258,21 @@ export interface PluginContentReleasesRelease
       Schema.Attribute.Private;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
+    releaseCondition: Schema.Attribute.Enumeration<
+      ['all_or_nothing', 'allow_partial']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'all_or_nothing'>;
     releasedAt: Schema.Attribute.DateTime;
     scheduledAt: Schema.Attribute.DateTime;
     status: Schema.Attribute.Enumeration<
-      ['ready', 'blocked', 'failed', 'done', 'empty']
+      ['ready', 'blocked', 'failed', 'done', 'partial', 'empty']
     > &
       Schema.Attribute.Required;
     timezone: Schema.Attribute.String;
+    totalPublishedEntries: Schema.Attribute.Integer;
+    totalSkippedEntries: Schema.Attribute.Integer;
+    totalUnpublishedEntries: Schema.Attribute.Integer;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1265,7 +1311,19 @@ export interface PluginContentReleasesReleaseAction
       'plugin::content-releases.release-action'
     > &
       Schema.Attribute.Private;
+    outcome: Schema.Attribute.Enumeration<
+      [
+        'published',
+        'unpublished',
+        'skipped_invalid',
+        'skipped_not_approved',
+        'skipped_error',
+        'skipped_held',
+        'skipped_missed',
+      ]
+    >;
     publishedAt: Schema.Attribute.DateTime;
+    reason: Schema.Attribute.JSON;
     release: Schema.Attribute.Relation<
       'manyToOne',
       'plugin::content-releases.release'
@@ -1690,6 +1748,7 @@ declare module '@strapi/strapi' {
     export interface ContentTypeSchemas {
       'admin::api-token': AdminApiToken;
       'admin::api-token-permission': AdminApiTokenPermission;
+      'admin::audit-log': AdminAuditLog;
       'admin::permission': AdminPermission;
       'admin::role': AdminRole;
       'admin::session': AdminSession;

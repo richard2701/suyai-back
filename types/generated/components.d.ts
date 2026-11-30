@@ -209,17 +209,6 @@ export interface UtilsButton extends Struct.ComponentSchema {
   };
 }
 
-export interface UtilsFooter extends Struct.ComponentSchema {
-  collectionName: 'components_utils_footers';
-  info: {
-    description: '';
-    displayName: 'Footer';
-  };
-  attributes: {
-    copyright: Schema.Attribute.String;
-  };
-}
-
 export interface UtilsHero extends Struct.ComponentSchema {
   collectionName: 'components_utils_heroes';
   info: {
@@ -306,7 +295,6 @@ declare module '@strapi/strapi' {
       'shared.slider': SharedSlider;
       'utils.article-services': UtilsArticleServices;
       'utils.button': UtilsButton;
-      'utils.footer': UtilsFooter;
       'utils.hero': UtilsHero;
       'utils.icon-info': UtilsIconInfo;
       'utils.link': UtilsLink;
