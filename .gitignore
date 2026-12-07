@@ -152,3 +152,5 @@ export_*.tar.gz
 
 # Production DB pull script
 .env.prod-db
+.Codex/skills/
+.Codex/agents/
