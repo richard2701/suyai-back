@@ -22,7 +22,7 @@
     "@strapi/provider-email-sendgrid": "5.64.0",
     "@strapi/provider-upload-cloudinary": "5.64.0",
     "@strapi/strapi": "5.64.0",
-    "@tabler/icons-react": "^3.53.0",
+    "@tabler/icons-react": "^3.55.0",
     "fs-extra": "^11.4.1",
     "graphql": "16.15.0",
     "mime-types": "^3.0.2",
@@ -30,7 +30,7 @@
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-router-dom": "^6.0.0",
-    "resend": "^6.40.1",
+    "resend": "^6.41.0",
     "styled-components": "^6.7.0"
   },
   "devDependencies": {
