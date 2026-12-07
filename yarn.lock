@@ -3950,17 +3950,17 @@
   dependencies:
     "@swc/counter" "^0.1.3"
 
-"@tabler/icons-react@^3.53.0":
-  version "3.53.0"
-  resolved "https://registry.yarnpkg.com/@tabler/icons-react/-/icons-react-3.53.0.tgz#60fdddc71ca555b86caa6a6dd642b46fc03f26a0"
-  integrity sha512-uaj3Pne8ULNIOhYYHCX1kK6q1AVzxB2qCoyRnb67Q36YTA+1ctSmrrzZS/VptG/OQWOsXYz4prA7lQMTG2llcw==
+"@tabler/icons-react@^3.55.0":
+  version "3.55.0"
+  resolved "https://registry.yarnpkg.com/@tabler/icons-react/-/icons-react-3.55.0.tgz#657354263ac40c891b669b53eee02f2432d9e3aa"
+  integrity sha512-TP9yU6JrXBeVbgf3u7nqBR9qKZCetn+alXJFd+JU7KmNVefabQbnmVLzsvXnM0FTFP/a7P35jZQUN+QTLALdfw==
   dependencies:
-    "@tabler/icons" "3.53.0"
+    "@tabler/icons" "3.55.0"
 
-"@tabler/icons@3.53.0":
-  version "3.53.0"
-  resolved "https://registry.yarnpkg.com/@tabler/icons/-/icons-3.53.0.tgz#4b7f1a2b25cda1197f514c080dbe2cf91bf31722"
-  integrity sha512-7V77PESErZob7+Ie4ibDs9tjRoMmZyjr3RpxRK3KLJejwggzxrkhVunbQ7xGYewjwdUyPc6dHpMvvft0prkkzQ==
+"@tabler/icons@3.55.0":
+  version "3.55.0"
+  resolved "https://registry.yarnpkg.com/@tabler/icons/-/icons-3.55.0.tgz#943fea1b389fad0b7b583906a0f7e812b9afc49a"
+  integrity sha512-ngGMQcduaI9os/6YY7tcWaJamGBNSwZXdpPtfuqw+zV42//tb1JFMZNqJoFeXnLQU9EwHqX9UfR9vxUodNKZkg==
 
 "@tailwindcss/node@4.3.3":
   version "4.3.3"
@@ -10352,10 +10352,10 @@ reselect@^5.2.0:
   resolved "https://registry.yarnpkg.com/reselect/-/reselect-5.3.0.tgz#0a3e3ed4436bdf2ab7c5e0f392dab2c062595d61"
   integrity sha512-XGoLeRAVzUTcJ1qkxPQhDJyIZ5d6zzZD9nT7AEZOaaU9UbWclhycElmhO+VD5bFeLuzhPBaOV2oXC8uG35ZSpg==
 
-resend@^6.40.1:
-  version "6.40.1"
-  resolved "https://registry.yarnpkg.com/resend/-/resend-6.40.1.tgz#bfce94a2a63138f200f95e6e43b0429eb5cbb433"
-  integrity sha512-WUeXIMz4FkIyDuUlV++qMDubYrSB0qTo3ZD+upIxvsqoJmVNx/Q7oWCMd/7JbsiTiWMRsPtgOXKwRFfxzIUYxA==
+resend@^6.41.0:
+  version "6.41.0"
+  resolved "https://registry.yarnpkg.com/resend/-/resend-6.41.0.tgz#43cb21d1b25288ab91d39fde892c8645ccca1e88"
+  integrity sha512-9IjKh49JeICVsb3gd2YstwtBsfLHmWgmNh0uIRPJdT+qyGwyfbF/TiR8ce1w4ucPwh3iEeAUD29zjGr5tdJ0TQ==
   dependencies:
     postal-mime "2.7.6"
     standardwebhooks "1.1.1"
